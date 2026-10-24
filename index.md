@@ -5,12 +5,12 @@ title: Privacy Policy
 
 # CompanionLink Privacy Policy
 
-Last updated: October 15, 2026.
+Last updated: October 24, 2026.
 
 CompanionLink is a Chrome extension that exports your own AI companion chat
-history, for dates you choose, to a CSV file on your computer. It supports Replika
-and Kindroid. It connects only to the app you export from and does not send your
-data to its developers or to anyone else.
+history, for dates you choose, to a CSV file on your computer. It supports Replika,
+Kindroid and Claude. It connects only to the app you export from and does not send
+your data to its developers or to anyone else.
 
 ## Data the extension handles
 
@@ -22,10 +22,16 @@ data to its developers or to anyone else.
   for your password.
 - **Kindroid**: the Kindroid API key you paste into the extension, and the chat ID in
   the address of the chat you have open.
+- **Claude**: the chat ID in the address of the chat you have open, and the list of
+  your Claude organizations (workspaces) with their details; only the organization
+  IDs are used, to find that chat. Claude's response contains the whole chat,
+  including its title, earlier versions of edited messages, attachment details and
+  tool results. The extension uses only the messages in your dates and the details
+  listed above. It never reads your Claude sign-in.
 - **What you enter**: your participant ID and dates, and your computer's time zone.
 - **The current tab's address**: when you open the extension, it reads the address
-  only to tell whether the tab is a Replika page or a Kindroid chat. The address is
-  not stored or sent.
+  only to tell whether the tab is a Replika page, a Kindroid chat or a Claude chat,
+  and for a chat, to take its ID. The address itself is not stored or sent.
 
 ## How it is used
 
@@ -37,13 +43,18 @@ data to its developers or to anyone else.
 - **Kindroid**: when you click Export, the extension sends your API key, the chat's ID
   and the start of your date range to Kindroid's official API over an encrypted
   connection, to request that chat's history.
+- **Claude**: when you click Export, the extension runs its requests inside your open
+  Claude tab, so your browser attaches the sign-in it already uses for Claude. Over an
+  encrypted connection, it asks Claude for your organizations and then for that
+  chat's history.
 - The extension keeps only messages within your selected dates and creates the CSV
   on your computer. Your participant ID is used only as the file name.
 
 ## Sharing and Limited Use
 
-The extension connects only to Replika or Kindroid, to request your own history. It
-does not upload, sell or share your data, and it has no advertising or analytics.
+The extension connects only to Replika, Kindroid or Claude, to request your own
+history. It does not upload, sell or share your data, and it has no advertising or
+analytics.
 Its use of your data complies with the Chrome Web Store User Data Policy, including
 the Limited Use requirements.
 
@@ -59,10 +70,12 @@ happens outside the extension.
 - Kindroid: your API key is cleared from the form when the export ends or the
   extension window closes. Kindroid's replies are requested so that Chrome does not
   keep them in its cache.
+- Claude: CompanionLink never saves your Claude sign-in. Claude's responses to the
+  extension are requested so that Chrome does not keep them in its cache.
 - The CSV stays on your computer until you delete it. It is not encrypted and
   contains your conversation text.
-- CompanionLink does not control what Replika's or Kindroid's own websites keep in
-  your browser.
+- CompanionLink does not control what Replika's, Kindroid's or Claude's own websites
+  keep in your browser.
 
 ## Your choices
 
