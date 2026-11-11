@@ -14,9 +14,10 @@ your data to its developers or to anyone else.
 
 ## Data the extension handles
 
-- **Chat messages** and their details: timestamps, sender, message IDs, and, for
-  Replika, reactions. For Kindroid, the extension also shows your Kin's name after an
-  export.
+- **Chat messages** and their details: timestamps, sender and, for Replika,
+  reactions. Message IDs are used only during an export, to read the chat, skip
+  repeated messages and match Replika reactions; they are not written to the CSV. For
+  Kindroid, the extension also shows your Kin's name after an export.
 - **Replika**: the login session your browser already uses for Replika (an
   authentication token and account and device identifiers). CompanionLink never asks
   for your password.
