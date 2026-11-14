@@ -5,12 +5,12 @@ title: Privacy Policy
 
 # CompanionLink Privacy Policy
 
-Last updated: October 30, 2026.
+Last updated: November 14, 2026.
 
 CompanionLink is a Chrome extension that exports your own AI companion chat
 history, for dates you choose, to a CSV file on your computer. It supports Replika,
-Kindroid and Claude. It connects only to the app you export from and does not send
-your data to its developers or to anyone else.
+Kindroid, Claude, ChatGPT and Gemini. It connects only to the app you export from and
+does not send your data to its developers or to anyone else.
 
 ## Data the extension handles
 
@@ -29,10 +29,27 @@ your data to its developers or to anyone else.
   including its title, earlier versions of edited messages, attachment details and
   tool results. The extension uses only the messages in your dates and the details
   listed above. It never reads your Claude sign-in.
+- **ChatGPT**: the chat ID in the address of the chat you have open, and ChatGPT's
+  access token for your signed-in session. When you click Export, a script packaged
+  with the extension runs in your open ChatGPT tab, asks chatgpt.com for your sign-in
+  session, takes only the access token from it, and uses it in that tab only to
+  request that chat from chatgpt.com. ChatGPT's session response also contains your
+  name, email address, account details and a session token; the extension does not
+  use them. ChatGPT's response contains the whole chat, including its title and
+  messages ChatGPT does not show; only the messages in your dates leave the tab, to
+  become the CSV.
+- **Gemini**: the chat ID in the address of the chat you have open, and a request
+  token that the open Gemini page holds for your signed-in session. To find the
+  token, the extension reads the Gemini page's setup data, which also contains
+  details of your Google account; it uses only the token and two technical values the
+  request needs. Gemini's response contains the whole chat, including other reply
+  drafts and attachment details; only the messages in your dates leave the tab, to
+  become the CSV.
 - **What you enter**: your participant ID and dates, and your computer's time zone.
 - **The current tab's address**: when you open the extension, it reads the address
-  only to tell whether the tab is a Replika page, a Kindroid chat or a Claude chat,
-  and for a chat, to take its ID. The address itself is not stored or sent.
+  only to tell whether the tab is a Replika page, a Kindroid chat, a Claude chat, a
+  ChatGPT chat or a Gemini chat, and for a chat, to take its ID. The address itself is
+  not stored or sent.
 
 ## How it is used
 
@@ -48,14 +65,22 @@ your data to its developers or to anyone else.
   Claude tab, so your browser attaches the sign-in it already uses for Claude. Over an
   encrypted connection, it asks Claude for your organizations and then for that
   chat's history.
+- **ChatGPT**: when you click Export, the extension runs a small script, packaged
+  with the extension, inside your open ChatGPT tab. Over an encrypted connection, it
+  reads the access token as above and requests that chat's messages from chatgpt.com,
+  back to your From date.
+- **Gemini**: when you click Export, the extension runs a small script, packaged with
+  the extension, inside your open Gemini tab. It reads the request token as above
+  and, over an encrypted connection, requests that chat's messages from
+  gemini.google.com, back to your From date.
 - The extension keeps only messages within your selected dates and creates the CSV
   on your computer. Your participant ID is used only as the file name.
 
 ## Sharing and Limited Use
 
-The extension connects only to Replika, Kindroid or Claude, to request your own
-history. It does not upload, sell or share your data, and it has no advertising or
-analytics.
+The extension connects only to Replika, Kindroid, Claude, ChatGPT or Gemini, to
+request your own history. It does not upload, sell or share your data, and it has no
+advertising or analytics.
 Its use of your data complies with the Chrome Web Store User Data Policy, including
 the Limited Use requirements.
 
@@ -73,10 +98,16 @@ happens outside the extension.
   keep them in its cache.
 - Claude: CompanionLink never saves your Claude sign-in. Claude's responses to the
   extension are requested so that Chrome does not keep them in its cache.
+- ChatGPT: the access token is held only in the tab's memory during the export and is
+  never saved. ChatGPT's responses are requested so that Chrome does not keep them in
+  its cache.
+- Gemini: the request token is held only in the tab's memory during the export and is
+  never saved. Gemini's responses are requested so that Chrome does not keep them in
+  its cache.
 - The CSV stays on your computer until you delete it. It is not encrypted and
   contains your conversation text.
-- CompanionLink does not control what Replika's, Kindroid's or Claude's own websites
-  keep in your browser.
+- CompanionLink does not control what Replika's, Kindroid's, Claude's, ChatGPT's or
+  Gemini's own websites keep in your browser.
 
 ## Your choices
 
