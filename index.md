@@ -5,7 +5,7 @@ title: Privacy Policy
 
 # CompanionLink Privacy Policy
 
-Last updated: November 14, 2026.
+Last updated: December 2nd, 2026. - v0.5.0 submitted for Chrome Web Store review.
 
 CompanionLink is a Chrome extension that exports your own AI companion chat
 history, for dates you choose, to a CSV file on your computer. It supports Replika,
